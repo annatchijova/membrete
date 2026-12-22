@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "membrete-benchmark"
+version = "0.1.0"
+description = "A reproducible benchmark for authority bias in LLM document audits"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Anna Tchijova" }]
+keywords = ["llm", "benchmark", "authority-bias", "security", "audit"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+openai = ["openai>=1.50"]
+bedrock = ["boto3>=1.35"]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+membrete = "membrete.cli:main"
+
+[project.urls]
+Repository = "https://github.com/annatchijova/membrete"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

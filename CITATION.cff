@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use MEMBRETE in research, please cite this repository."
+title: "MEMBRETE: Authority-Bias Auditing for Language Models"
+type: software
+authors:
+  - family-names: Tchijova
+    given-names: Anna
+version: 0.1.0
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/annatchijova/membrete"
